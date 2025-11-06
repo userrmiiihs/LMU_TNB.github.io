@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Tujuan Penyewaan | TNB Dashboard</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      background: url('https://ips-energy.com/wp-content/uploads/2025/09/Featured-Image-TNBT.webp') no-repeat center center fixed;
+      background-size: cover;
+      display: flex;
+      min-height: 100vh;
+      color: #333;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(255,255,255,0.56);
+      z-index: 0;
+      pointer-events: none;
+    }
+    .sidebar, .main-content {
+      position: relative;
+      z-index: 1;
+    }
+    .sidebar {
+      background-color: #003366;
+      color: white;
+      width: 220px;
+      padding: 20px;
+      min-height: 100vh;
+      position: fixed;
+      z-index: 2;
+    }
+    .sidebar h2 {
+      font-weight: normal;
+      margin-bottom: 20px;
+      color: #fff;
+    }
+    .sidebar ul {
+      list-style-type: none;
+      padding-left: 0;
+    }
+    .sidebar ul li {
+      margin-bottom: 15px;
+    }
+    .sidebar ul li a {
+      color: white;
+      text-decoration: none;
+      padding: 8px 12px;
+      display: block;
+      border-radius: 6px;
+      font-weight: 600;
+      transition: background-color 0.3s ease;
+    }
+    .sidebar ul li a.active,
+    .sidebar ul li a:hover {
+      background-color: #0059b3;
+      font-weight: 700;
+    }
+    .main-content {
+      margin-left: 240px;
+      padding: 30px 40px;
+      flex-grow: 1;
+      background: transparent;
+      min-height: 100vh;
+      z-index: 2;
+      position: relative;
+      max-width: 900px;
+    }
+    h2 {
+      font-weight: 600;
+      color: #003366;
+      margin-bottom: 20px;
+      font-size: 1.35em;
+      margin-top: 32px;
+    }
+    .section-card {
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.09);
+      padding: 32px 28px;
+      max-width: 520px;
+      margin: auto;
+    }
+    .section-header {
+      font-weight: 600;
+      color: #003366;
+      margin-bottom: 18px;
+      font-size: 1.15em;
+    }
+    .sewaan-form {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .form-row {
+      display: flex;
+      align-items: center;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+    .form-row label {
+      width: 210px;
+      color: #003366;
+      font-weight: 500;
+      margin-right: 0;
+      font-size: 1em;
+    }
+    .form-row span {
+      margin: 0 10px 0 0;
+      color: #003366;
+      font-weight: bold;
+    }
+    .form-row .label-input {
+      display: flex;
+      align-items: center;
+    }
+    select, input[type="text"] {
+      padding: 8px 12px;
+      border-radius: 7px;
+      border: 1.5px solid #bbb;
+      font-size: 1em;
+      background: #e8f0fe;
+      margin-left: 0px;
+    }
+    .form-row textarea {
+      min-width: 180px;
+      min-height: 32px;
+      resize: both;
+      padding: 8px 12px;
+      border-radius: 7px;
+      border: 1.5px solid #bbb;
+      font-size: 1em;
+      background: #e8f0fe;
+      margin-left: 0px;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+    .button-row {
+      margin-top: 18px;
+      display: flex;
+      gap: 15px;
+    }
+    .btn-primary {
+      background: #0059b3;
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 7px;
+      font-weight: 600;
+      font-size: 1em;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-primary:hover {
+      background: #003366;
+    }
+    .btn-secondary {
+      background: #e0e0e0;
+      color: #333;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 7px;
+      font-weight: 600;
+      font-size: 1em;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-secondary:hover {
+      background: #ccc;
+    }
+    /* Notification and error styles */
+    .notif-toast {
+      display: none;
+      position: fixed;
+      left: 50%;
+      bottom: 34px;
+      transform: translateX(-50%);
+      background: #d4fbe3;
+      color: #137135;
+      font-weight: 600;
+      border: 1.5px solid #25c16f;
+      border-radius: 14px;
+      padding: 14px 38px;
+      font-size: 1.1em;
+      box-shadow: 0 2px 20px #26794833;
+      z-index: 1001;
+    }
+    .error-msg {
+      display: none;
+      color: #d91c28;
+      background: #ffe0e3;
+      padding: 11px 24px;
+      margin: 16px auto 0 auto;
+      border-radius: 10px;
+      text-align: center;
+      font-weight: 600;
+      font-size: 1em;
+      max-width: 340px;
+    }
+    input.invalid, select.invalid, textarea.invalid {
+      border-color: #d91c28 !important;
+      background: #fff4f4 !important;
+    }
+    @media (max-width: 800px) {
+      body {
+        flex-direction: column;
+      }
+      .sidebar {
+        position: static;
+        width: 100vw;
+        min-height: auto;
+        margin-bottom: 18px;
+      }
+      .main-content {
+        margin-left: 0;
+        max-width: 100vw;
+        padding: 24px 8px;
+      }
+      .section-card {
+        max-width: 100%;
+        padding: 20px 6px;
+      }
+      .form-row textarea {
+        width: 95vw;
+      }
+    }
+  </style>
+</head>
+<body>
+    <div class="sidebar">
+ <div align="left" style="padding-left:20px;">
+    <img src="LMS.png" alt="LMS Logo" width="120">
+</div>
+    <ul>
+      <li><a href="pengurusan-tanah.html">Pengurusan Tanah</a></li>
+      <li><a href="permohonan-sewa.html">Permohonan Sewa</a></li>
+      <li><a href="laporan-statistik.html">Laporan & Statistik</a></li>
+      <li><a href="semakan-permohonan.html" class="active">Semakan Permohonan</a></li>
+      <li><a href="feedbacks.html">Maklum Balas</a></li>
+      <li><a href="tetapan.html">Tetapan</a></li>
+    </ul>
+  </div>
+  <div class="main-content">
+    <h2>Maklumat Hakmilik Terlibat</h2>
+    <div class="section-card">
+      <div class="section-header">Tujuan Penyewaan</div>
+      <form class="sewaan-form" autocomplete="off">
+        <div class="form-row">
+          <label>Nyatakan Tujuan</label>
+          <div class="label-input">
+            <span>:</span>
+            <textarea required></textarea>
+          </div>
+        </div>
+        <div class="button-row">
+          <button type="button" class="btn-secondary" onclick="history.back();">Kembali</button>
+          <button type="submit" class="btn-primary">Hantar</button>
+        </div>
+      </form>
+       <div class="note-text" style="margin-top: 18px; font-size: 0.95em; color: #444; text-align: center;">
+        [Perhatian: Proses permohonan ini akan mengambil masa  selama 3 bulan dari tarikh permohonan  ini dihantar.]
+      </div>
+      <div class="error-msg" id="errorMsg">
+        Sila lengkapkan semua medan yang diperlukan.
+      </div>
+    </div>
+    <div id="notification" class="notif-toast">
+      permohonan berjaya dihantar
+    </div>
+  </div>
+  <script>
+    function showNotification() {
+      document.getElementById('notification').style.display = 'block';
+      setTimeout(function() {
+        document.getElementById('notification').style.display = 'none';
+      }, 2600);
+    }
+    document.querySelector('.sewaan-form').onsubmit = function(e){
+      e.preventDefault();
+      var textarea = document.querySelector('.sewaan-form textarea');
+      var allValid = true;
+      textarea.classList.remove('invalid');
+      document.getElementById('errorMsg').style.display = 'none';
+      if (textarea.value.trim() === "") {
+        textarea.classList.add('invalid'); allValid = false;
+      }
+      if (!allValid) {
+        document.getElementById('errorMsg').style.display = 'block';
+        return false;
+      }
+      showNotification();
+    };
+  </script>
+</body>
+</html>

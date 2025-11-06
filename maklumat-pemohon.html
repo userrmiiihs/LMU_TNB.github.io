@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Maklumat Pemohon | TNB Dashboard</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      background: url('https://ips-energy.com/wp-content/uploads/2025/09/Featured-Image-TNBT.webp') no-repeat center center fixed;
+      background-size: cover;
+      display: flex;
+      min-height: 100vh;
+      color: #333;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(255,255,255,0.56);
+      z-index: 0;
+      pointer-events: none;
+    }
+    .sidebar, .main-content {
+      position: relative;
+      z-index: 1;
+    }
+    .sidebar {
+      background-color: #003366;
+      color: white;
+      width: 220px;
+      padding: 20px;
+      min-height: 100vh;
+      position: fixed;
+      z-index: 2;
+    }
+  
+    .sidebar h2 {
+  font-weight: normal;
+  margin-bottom: 20px;
+  color: #fff;
+}
+    .sidebar ul {
+      list-style-type: none;
+      padding-left: 0;
+    }
+    .sidebar ul li {
+      margin-bottom: 15px;
+    }
+    .sidebar ul li a {
+      color: white;
+      text-decoration: none;
+      padding: 8px 12px;
+      display: block;
+      border-radius: 6px;
+      font-weight: 600;
+      transition: background-color 0.3s ease;
+    }
+    .sidebar ul li a.active,
+    .sidebar ul li a:hover {
+      background-color: #0059b3;
+      font-weight: 700;
+    }
+    .main-content {
+      margin-left: 240px;
+      padding: 30px 40px;
+      flex-grow: 1;
+      background: transparent;
+      min-height: 100vh;
+      z-index: 2;
+      position: relative;
+      max-width: 900px;
+    }
+    h2 {
+      font-weight: 600;
+      color: #003366;
+      margin-bottom: 20px;
+      font-size: 1.35em;
+      margin-top: 32px;
+    }
+    .info-card.form-card {
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.09);
+      padding: 32px 28px;
+      max-width: 550px;
+      margin: auto;
+      margin-bottom: 28px;
+    }
+    .section-header {
+      font-weight: 600;
+      color: #003366;
+      margin-bottom: 18px;
+      font-size: 1.15em;
+    }
+    .pemohon-form, .alamat-form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .form-row {
+      display: flex;
+      align-items: center;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+    .form-row label {
+      width: 180px;
+      color: #003366;
+      font-weight: 500;
+      margin-right: 0;
+      font-size: 1em;
+    }
+    .form-row.desc-row label,
+    .form-row.desc-row span {
+      width: auto;
+    }
+    .desc-text {
+      font-weight: 400;
+      color: #333;
+      font-size: 1em;
+    }
+    .form-row span {
+      margin: 0 8px 0 0;
+      color: #003366;
+      font-weight: bold;
+    }
+    select, input[type="text"] {
+      padding: 8px 12px;
+      border-radius: 7px;
+      border: 1px solid #bbb;
+      font-size: 1em;
+      background: #e8f0fe;
+    }
+    select[required], input[required] {
+      background: #f8f8e6;
+    }
+    .radio-inline {
+      margin-right: 18px;
+      color: #2a2a2a;
+      font-weight: 400;
+      font-size: 1em;
+    }
+    .alamat-fieldgroup input[type="text"] {
+      display: block;
+      width: 270px;
+    }
+    .alamat-fieldgroup input[type="text"] + input[type="text"] {
+      margin-top: 8px;
+    }
+    .button-row {
+      margin-top: 18px;
+      display: flex;
+      gap: 15px;
+    }
+    .btn-primary {
+      background: #0059b3;
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 7px;
+      font-weight: 600;
+      font-size: 1em;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-primary:hover {
+      background: #003366;
+    }
+    @media (max-width: 800px) {
+      body {
+        flex-direction: column;
+      }
+      .sidebar {
+        position: static;
+        width: 100vw;
+        min-height: auto;
+        margin-bottom: 18px;
+      }
+      .main-content {
+        margin-left: 0;
+        max-width: 100vw;
+        padding: 24px 8px;
+      }
+      .info-card.form-card {
+        max-width: 100%;
+        padding: 20px 7px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="sidebar">
+ <div align="left" style="padding-left:20px;">
+    <img src="LMS.png" alt="LMS Logo" width="120">
+</div>
+    <ul>
+      <li><a href="pengurusan-tanah.html">Pengurusan Tanah</a></li>
+      <li><a href="permohonan-sewa.html">Permohonan Sewa</a></li>
+      <li><a href="laporan-statistik.html">Laporan & Statistik</a></li>
+      <li><a href="semakan-permohonan.html">Semakan Permohonan</a></li>
+      <li><a href="feedbacks.html">Maklum Balas</a></li>
+      <li><a href="tetapan.html">Tetapan</a></li>
+    </ul>
+  </div>
+  <div class="main-content">
+    <h2>Maklumat Hakmilik Terlibat</h2>
+    <!-- FIRST CARD: Maklumat Pemohon -->
+    <div class="info-card form-card">
+      <div class="section-header">Maklumat Pemohon</div>
+      <form class="pemohon-form">
+        <div class="form-row desc-row">
+          <div class="desc-text">Sila isi maklumat di bawah:-</div>
+        </div>
+        <div class="form-row">
+          <label>Kategori Pemilik</label>
+          <span>:</span>
+          <select required>
+            <option>SILA PILIH</option>
+            <option>Individu</option>
+            <option>Syarikat</option>
+            <option>Agensi Kerajaan</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label>Jenis / No. Pengenalan</label>
+          <span>:</span>
+          <select required style="width:116px;">
+            <option>SILA PILIH</option>
+            <option>No. K/P</option>
+            <option>No. Passport</option>
+            <option>No. SSM</option>
+          </select>
+          <input type="text" style="margin-left:8px; width:135px;">
+        </div>
+        <div class="form-row">
+           <label>Warganegara Malaysia:</label>
+  <label>
+    <input type="radio" name="warganegara_malaysia" value="ya"> Ya
+  </label>
+  <label>
+    <input type="radio" name="warganegara_malaysia" value="tidak"> Tidak
+  </label>
+</div>
+        <div class="form-row">
+          <label>Jenis / No Pengenalan Lain (Jika ada)</label>
+          <span>:</span>
+          <select style="width:116px;">
+            <option>SILA PILIH</option>
+          </select>
+          <input type="text" style="margin-left:8px; width:135px;">
+        </div>
+        <div class="form-row">
+          <label>Nama Individu</label>
+          <span>:</span>
+          <input type="text" style="width:270px;">
+        </div>
+     <div class="form-row radio-row">
+  <label>Status Bankrap:</label>
+  <label>
+    <input type="radio" name="status_bankrap" value="ya"> Ya
+  </label>
+  <label>
+    <input type="radio" name="status_bankrap" value="tidak"> Tidak
+  </label>
+</div>
+      </form>
+    </div>
+    <!-- SECOND CARD: Address Section -->
+    <div class="info-card form-card address-card">
+      <form class="alamat-form">
+        <div class="form-row alamat-top-row">
+          <label>Alamat</label>
+          <span>:</span>
+          <div class="alamat-fieldgroup">
+            <input type="text" maxlength="60" />
+            <input type="text" maxlength="60" style="margin-top:8px;" />
+          </div>
+        </div>
+        <div class="form-row">
+          <label>Poskod</label>
+          <span>:</span>
+          <input type="text" style="width:160px;">
+        </div>
+        <div class="form-row">
+          <label>Negara</label>
+          <span>:</span>
+          <input type="text" style="width:160px;">
+        </div>
+        <div class="form-row">
+          <label>Negeri</label>
+          <span>:</span>
+          <input type="text" style="width:160px;">
+        </div>
+        <div class="form-row">
+          <label>Bandar</label>
+          <span>:</span>
+          <input type="text" style="width:160px;">
+        </div>
+        <div class="button-row" style="margin-top: 18px;">
+          <button type="button" class="btn-primary" onclick="window.location.href='permohonan-sewa.html'">Kembali</button>
+          <button type="button" class="btn-primary" onclick="window.location.href='tujuan-sewaan.html'">Seterusnya</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

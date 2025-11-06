@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Tetapan | TNB Dashboard</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      background: url('https://ips-energy.com/wp-content/uploads/2025/09/Featured-Image-TNBT.webp') no-repeat center center fixed;
+      background-size: cover;
+      display: flex;
+      min-height: 100vh;
+      color: #333;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(255,255,255,0.56);
+      z-index: 0;
+      pointer-events: none;
+    }
+    .sidebar, .main-content {
+      position: relative;
+      z-index: 1;
+    }
+    .sidebar {
+      background-color: #003366;
+      color: white;
+      width: 220px;
+      padding: 20px;
+      min-height: 100vh;
+      position: fixed;
+      z-index: 2;
+    }
+    .sidebar h2 {
+  font-weight: normal;
+  margin-bottom: 20px;
+  color: #fff;
+}
+
+    .sidebar ul {
+      list-style-type: none;
+      padding-left: 0;
+    }
+    .sidebar ul li {
+      margin-bottom: 15px;
+    }
+    .sidebar ul li a {
+      color: white;
+      text-decoration: none;
+      padding: 8px 12px;
+      display: block;
+      border-radius: 6px;
+      font-weight: 600;
+      transition: background-color 0.3s ease;
+    }
+    .sidebar ul li a.active,
+    .sidebar ul li a:hover {
+      background-color: #0059b3;
+      font-weight: 700;
+    }
+    .main-content {
+      margin-left: 240px;
+      padding: 30px 40px;
+      flex-grow: 1;
+      background: transparent;
+      min-height: 100vh;
+      z-index: 2;
+      position: relative;
+      max-width: 900px;
+    }
+    h2 {
+      font-weight: 600;
+      color: #003366;
+      margin-bottom: 21px;
+      font-size: 1.4em;
+    }
+    .settings-card {
+      max-width: 500px;
+      margin: 0 auto;
+      padding: 28px 32px;
+      background: #fff; 
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    }
+    form {
+      display: flex;
+      flex-direction: column;
+    }
+    label {
+      font-weight: 500;
+      margin-bottom: 16px;
+      color: #003366;
+      font-size: 1em;
+    }
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 7px;
+      border: 1px solid #bbb;
+      margin-top: 5px;
+      font-size: 1em;
+      margin-bottom: 7px;
+      background-color: #f4f7fa;
+    }
+    button[type="submit"] {
+      background-color: #0059b3;
+      color: #fff;
+      font-size: 1em;
+      font-weight: 600;
+      padding: 12px 18px;
+      border-radius: 7px;
+      border: none;
+      cursor: pointer;
+      margin-top: 16px;
+      transition: background 0.3s;
+    }
+    button[type="submit"]:hover {
+      background-color: #003366;
+    }
+    @media (max-width: 800px) {
+      body {
+        flex-direction: column;
+      }
+      .sidebar {
+        position: static;
+        width: 100vw;
+        min-height: auto;
+        margin-bottom: 18px;
+      }
+      .main-content {
+        margin-left: 0;
+        max-width: 100vw;
+        padding: 24px 16px;
+      }
+      .settings-card {
+        max-width: 100%;
+        padding: 20px 7px;
+      }
+    }
+  </style>
+</head>
+<body>
+    <div class="sidebar">
+ <div align="left" style="padding-left:20px;">
+    <img src="LMS.png" alt="LMS Logo" width="120">
+</div>
+    <ul>
+      <li><a href="pengurusan-tanah.html">Pengurusan Tanah</a></li>
+      <li><a href="permohonan-sewa.html">Permohonan Sewa</a></li>
+      <li><a href="laporan-statistik.html">Laporan & Statistik</a></li>
+      <li><a href="semakan-permohonan.html">Semakan Permohonan</a></li>
+      <li><a href="feedbacks.html">Maklum Balas</a></li>
+      <li><a href="tetapan.html">Tetapan</a></li>
+    </ul>
+  </div>
+  <div class="main-content">
+    <h2>Tetapan / Settings</h2>
+    <div class="settings-card">
+      <form>
+        <label>Profil Pengguna<br />
+          <input type="text" name="username" placeholder="Nama pengguna" />
+        </label>
+        <label>Email Pengguna<br />
+          <input type="email" name="email" placeholder="Email anda" />
+        </label>
+        <label>Tukar Kata Laluan<br />
+          <input type="password" name="password" placeholder="Kata laluan baru" />
+        </label>
+        <label>Notification Settings<br />
+          <select name="notification">
+            <option value="all">Semua</option>
+            <option value="important">Penting sahaja</option>
+            <option value="none">Tiada</option>
+          </select>
+        </label>
+        <button type="submit">Simpan Tetapan</button>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

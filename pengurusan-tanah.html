@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Pengurusan Tanah | TNB Dashboard</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      background: url('https://ips-energy.com/wp-content/uploads/2025/09/Featured-Image-TNBT.webp') no-repeat center center fixed;
+      background-size: cover;
+      display: flex;
+      min-height: 100vh;
+      color: #333;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(255,255,255,0.56);
+      z-index: 0;
+      pointer-events: none;
+    }
+    .sidebar, .main-content {
+      position: relative;
+      z-index: 1;
+    }
+    .sidebar {
+      background-color: #003366;
+      color: white;
+      width: 220px;
+      padding: 20px;
+      min-height: 100vh;
+      position: fixed;
+      z-index: 2;
+    }
+    .sidebar h2 {
+      font-weight: normal;
+      margin-bottom: 20px;
+    }
+    .sidebar ul {
+      list-style-type: none;
+      padding-left: 0;
+    }
+    .sidebar ul li {
+      margin-bottom: 15px;
+    }
+    .sidebar ul li a {
+      color: white;
+      text-decoration: none;
+      padding: 8px 12px;
+      display: block;
+      border-radius: 6px;
+      font-weight: 600;
+      transition: background-color 0.3s ease;
+    }
+    .sidebar ul li a.active,
+    .sidebar ul li a:hover {
+      background-color: #0059b3;
+      font-weight: 700;
+    }
+    .main-content {
+      margin-left: 240px;
+      padding: 30px 40px;
+      flex-grow: 1;
+      background: transparent;
+      min-height: 100vh;
+      z-index: 2;
+      position: relative;
+      max-width: 900px;
+    }
+    h3 {
+      font-weight: 600;
+      color: #003366;
+      margin-bottom: 15px;
+      font-size: 1.4em;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      border-radius: 8px;
+      padding: 10px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    thead tr {
+      background-color: #0062cc;
+      color: white;
+      border-radius: 8px;
+    }
+    th, td {
+      padding: 14px 12px;
+      text-align: left;
+      font-size: 1.05em;
+      border-bottom: 1px solid #ddd;
+      color: #303030;
+      vertical-align: middle;
+    }
+    tr:hover {
+      background-color: #f1f7ff;
+    }
+    .status-tersedia {
+      color: green;
+      font-weight: 700;
+    }
+    .status-disea {
+      color: #de2c32;
+      font-weight: 700;
+    }
+    .status-proses {
+      color: #b8a317;
+      font-weight: 700;
+    }
+    @media (max-width: 800px) {
+      body {
+        flex-direction: column;
+      }
+      .sidebar {
+        position: static;
+        width: 100vw;
+        min-height: auto;
+        margin-bottom: 18px;
+      }
+      .main-content {
+        margin-left: 0;
+        max-width: 100vw;
+        padding: 24px 16px;
+      }
+      table, th, td {
+        font-size: 1em;
+      }
+    }
+  </style>
+</head>
+<body>
+    <div class="sidebar">
+ <div align="left" style="padding-left:20px;">
+    <img src="LMS.png" alt="LMS Logo" width="120">
+</div>
+    <ul>
+      <li><a href="pengurusan-tanah.html">Pengurusan Tanah</a></li>
+      <li><a href="permohonan-sewa.html">Permohonan Sewa</a></li>
+      <li><a href="laporan-statistik.html">Laporan & Statistik</a></li>
+      <li><a href="semakan-permohonan.html">Semakan Permohonan</a></li>
+      <li><a href="feedbacks.html">Maklum Balas</a></li>
+      <li><a href="tetapan.html">Tetapan</a></li>
+    </ul>
+  </div>
+  <div class="main-content">
+    <h3>📁 Senarai Tanah TNB</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>No.</th>
+          <th>On Index</th>
+          <th>Lokasi</th>
+          <th>Status</th>
+          <th>Keluasan</th>
+          <th>Kegunaan Semasa</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td>T0020243</td>
+          <td>DUNGUN</td>
+          <td><span class="status-disea">DISEWA</span></td>
+          <td>2.1 EKAR</td>
+          <td>LADANG SAWIT</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>D0040013</td>
+          <td>MACHANG</td>
+          <td><span class="status-proses">DALAM PROSES</span></td>
+          <td>500.67 m2</td>
+          <td>KEBUN SAYUR</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>J00300113</td>
+          <td>MERSING</td>
+          <td><span class="status-disea">DISEWA</span></td>
+          <td>250.03 m2</td>
+          <td>KEDAI MAKAN</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td>K00500142</td>
+          <td>KUBANG PASU</td>
+          <td><span class="status-tersedia">TERSEDIA</span></td>
+          <td>1.0 EKAR</td>
+          <td>TERSEDIA</td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td>T00600115</td>
+          <td>SETIU</td>
+          <td><span class="status-tersedia">TERSEDIA</span></td>
+          <td>346.98 m2</td>
+          <td>TERSEDIA</td>
+        </tr>
+        <tr>
+          <td>6</td>
+          <td>M00300122</td>
+          <td>JASIN</td>
+          <td><span class="status-disea">DISEWA</span></td>
+          <td>841.39 m2</td>
+          <td>KOLAM TERAKAN IKAN</td>
+        </tr>
+        <tr>
+          <td>7</td>
+          <td>T00100004</td>
+          <td>BESUT</td>
+          <td><span class="status-tersedia">TERSEDIA</span></td>
+          <td>148.73 m2</td>
+          <td>TERSEDIA</td>
+        </tr>
+        <tr>
+          <td>8</td>
+          <td>J00300763</td>
+          <td>KELUANG</td>
+          <td><span class="status-tersedia">TERSEDIA</span></td>
+          <td>1.2 EKAR</td>
+          <td>TERSEDIA</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

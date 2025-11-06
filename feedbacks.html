@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Feedback | TNB Dashboard</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      background: url('https://ips-energy.com/wp-content/uploads/2025/09/Featured-Image-TNBT.webp') no-repeat center center fixed;
+      background-size: cover;
+      display: flex;
+      min-height: 100vh;
+      color: #333;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(255,255,255,0.56);
+      z-index: 0;
+      pointer-events: none;
+    }
+    .sidebar, .main-content {
+      position: relative;
+      z-index: 1;
+    }
+    .sidebar {
+      background-color: #003366;
+      color: white;
+      width: 220px;
+      padding: 20px;
+      min-height: 100vh;
+      position: fixed;
+      z-index: 2;
+    }
+    .sidebar h2 {
+  font-weight: normal;
+  margin-bottom: 20px;
+  color: #fff;
+}
+
+    .sidebar ul {
+      list-style-type: none;
+      padding-left: 0;
+    }
+    .sidebar ul li {
+      margin-bottom: 15px;
+    }
+    .sidebar ul li a {
+      color: white;
+      text-decoration: none;
+      padding: 8px 12px;
+      display: block;
+      border-radius: 6px;
+      font-weight: 600;
+      transition: background-color 0.3s ease;
+    }
+    .sidebar ul li a.active,
+    .sidebar ul li a:hover {
+      background-color: #0059b3;
+      font-weight: 700;
+    }
+    .main-content {
+      margin-left: 240px;
+      padding: 30px 40px;
+      flex-grow: 1;
+      background: transparent;
+      min-height: 100vh;
+      z-index: 2;
+      position: relative;
+      max-width: 900px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+    h2 {
+      font-weight: 600;
+      color: #003366;
+      margin-bottom: 20px;
+      font-size: 1.35em;
+    }
+    .feedback-card {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.10);
+      max-width: 500px;
+      width: 100%;
+      padding: 34px 30px 28px 30px;
+    }
+    .feedback-form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .feedback-form label {
+      color: #003366;
+      font-weight: 500;
+      margin-bottom: 5px;
+      display: block;
+    }
+    .feedback-form input[type="text"],
+    .feedback-form input[type="email"],
+    .feedback-form select,
+    .feedback-form textarea,
+    .feedback-form input[type="file"] {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 7px;
+      border: 1.5px solid #bbb;
+      font-size: 1em;
+      background: #e8f0fe;
+      margin-top: 6px;
+      margin-bottom: 2px;
+      box-sizing: border-box;
+    }
+    .feedback-form textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+    .feedback-form button[type="submit"] {
+      background-color: #0059b3;
+      color: #fff;
+      font-size: 1em;
+      font-weight: 600;
+      padding: 12px 20px;
+      border-radius: 7px;
+      border: none;
+      cursor: pointer;
+      margin-top: 11px;
+      transition: background 0.3s;
+    }
+    .feedback-form button[type="submit"]:hover {
+      background-color: #003366;
+    }
+    @media (max-width: 800px) {
+      body {
+        flex-direction: column;
+      }
+      .sidebar {
+        position: static;
+        width: 100vw;
+        min-height: auto;
+        margin-bottom: 18px;
+      }
+      .main-content {
+        margin-left: 0;
+        max-width: 100vw;
+        padding: 24px 8px;
+      }
+      .feedback-card {
+        max-width: 100%;
+        padding: 20px 7px;
+      }
+    }
+  </style>
+</head>
+<body>
+   <div class="sidebar">
+ <div align="left" style="padding-left:20px;">
+    <img src="LMS.png" alt="LMS Logo" width="120">
+</div>
+    <ul>
+      <li><a href="pengurusan-tanah.html">Pengurusan Tanah</a></li>
+      <li><a href="permohonan-sewa.html">Permohonan Sewa</a></li>
+      <li><a href="laporan-statistik.html">Laporan & Statistik</a></li>
+      <li><a href="semakan-permohonan.html">Semakan Permohonan</a></li>
+      <li><a href="feedbacks.html">Maklum Balas</a></li>
+      <li><a href="tetapan.html">Tetapan</a></li>
+    </ul>
+  </div>
+  <div class="main-content">
+    <div class="feedback-card">
+      <h2>Maklum Balas / Feedback</h2>
+      <form class="feedback-form">
+        <label>Nama (Optional)<br>
+          <input type="text" name="name" placeholder="Nama anda">
+        </label>
+        <label>Email (Optional)<br>
+          <input type="email" name="email" placeholder="Email anda">
+        </label>
+        <label>Jenis Maklum Balas<br>
+          <select name="type">
+            <option>Cadangan</option>
+            <option>Aduan</option>
+            <option>Pujian</option>
+            <option>Masalah</option>
+            <option>Lain-lain</option>
+          </select>
+        </label>
+        <label>Maklum Balas<br>
+          <textarea name="message" rows="5" placeholder="Tulis maklum balas anda di sini..." required></textarea>
+        </label>
+        <label>
+          Lampiran (jika ada)
+          <input type="file" name="attachment">
+        </label>
+        <button type="submit">Hantar</button>      
+      </form>
+    </div>
+    
+  </div>
+</body>
+</html>
